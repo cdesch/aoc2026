@@ -71,7 +71,7 @@ mod tests {
     #[test]
     fn part_1() {
         if let Some(input) = aoc2026::try_input(DAY, "part1") {
-            assert_eq!(part1(&input), 0); // TODO: your accepted answer
+            assert_eq!(part1(&input), 3568);
         }
     }
 
