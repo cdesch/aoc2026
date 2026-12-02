@@ -1,3 +1,5 @@
+const DAY: u8 = 1;
+
 fn part1(input: &str) -> usize {
     input.lines().count()
 }
@@ -7,18 +9,32 @@ fn part2(_input: &str) -> usize {
 }
 
 fn main() {
-    let input = aoc2026::input(1);
-    println!("part1: {}", part1(&input));
-    println!("part2: {}", part2(&input));
+    match aoc2026::try_input(DAY, "part1") {
+        Some(input) => println!("part1: {}", part1(&input)),
+        None => println!("part1: skipped (inputs/day{DAY:02}/part1.txt missing or empty)"),
+    }
+    match aoc2026::try_input(DAY, "part2") {
+        Some(input) => println!("part2: {}", part2(&input)),
+        None => println!("part2: skipped (inputs/day{DAY:02}/part2.txt missing or empty)"),
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    const EXAMPLE: &str = "";
 
+    // Each test is a no-op until inputs/dayNN/example.txt has content.
     #[test]
     fn example1() {
-        assert_eq!(part1(EXAMPLE), 0);
+        if let Some(input) = aoc2026::try_input(DAY, "example") {
+            assert_eq!(part1(&input), 0); // TODO: expected value from the puzzle
+        }
+    }
+
+    #[test]
+    fn example2() {
+        if let Some(input) = aoc2026::try_input(DAY, "example") {
+            assert_eq!(part2(&input), 0); // TODO: expected value from the puzzle
+        }
     }
 }
