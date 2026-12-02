@@ -1,6 +1,7 @@
+/// Day 2 solution for Advent of Code 2026
+
 const DAY: u8 = 2;
 
-/// Day 2 solution for Advent of Code 2026
 
 /// Parse the puzzel input into a vector of characters
 fn parse_input(input: &str) -> Vec<char> {
@@ -40,8 +41,41 @@ fn part1(input: &str) -> usize {
     current_distance
 }
 
-fn part2(_input: &str) -> usize {
-    0
+fn part2(input: &str) -> usize {
+    let robot_waypoints = "roygbv".chars().collect::<Vec<char>>();
+    let waypoint_count = robot_waypoints.len();
+
+    // Count how many instructions of each color are left to use
+    let mut remaining_steps = vec![0; waypoint_count];
+    for step in parse_input(input) {
+        let index = robot_waypoints
+            .iter()
+            .position(|&waypoint| waypoint == step)
+            .unwrap_or_else(|| panic!("color {step:?} is not on the track"));
+        remaining_steps[index] += 1;
+    }
+
+    let mut current_distance = 0;
+    let mut current_waypoint_index = 0;
+
+    // Always take the instruction that moves the robot the furthest
+    while remaining_steps.iter().any(|&count| count > 0) {
+        // Distance to each waypoint, a step onto the color we are parked on is a full lap
+        let distance_to = |index: usize| {
+            (index + waypoint_count - current_waypoint_index - 1) % waypoint_count + 1
+        };
+
+        let furthest_index = (0..waypoint_count)
+            .filter(|&index| remaining_steps[index] > 0)
+            .max_by_key(|&index| distance_to(index))
+            .expect("there should be a step left");
+
+        current_distance += distance_to(furthest_index);
+        remaining_steps[furthest_index] -= 1;
+        current_waypoint_index = furthest_index;
+    }
+
+    current_distance
 }
 
 fn main() {
@@ -69,6 +103,14 @@ mod tests {
     }
 
     #[test]
+    fn example_part_2() {
+        assert_eq!(part2("rybryb"), 32);
+        assert_eq!(part2("vrvbvg"), 33);
+        assert_eq!(part2("groovyyoyo"), 55);
+        assert_eq!(part2("roygbvroygbvroygbv"), 103);
+    }
+
+    #[test]
     fn part_1() {
         if let Some(input) = aoc2026::try_input(DAY, "part1") {
             assert_eq!(part1(&input), 3568);
@@ -78,7 +120,7 @@ mod tests {
     #[test]
     fn part_2() {
         if let Some(input) = aoc2026::try_input(DAY, "part2") {
-            assert_eq!(part2(&input), 0); // TODO: your accepted answer
+            assert_eq!(part2(&input), 5845);
         }
     }
 }
