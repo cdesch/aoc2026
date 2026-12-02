@@ -33,8 +33,24 @@ fn part1(input: &str) -> usize {
         .product()
 }
 
-fn part2(_input: &str) -> usize {
-    0
+fn part2(input: &str) -> usize {
+    let items = input.lines();
+
+    // Count the frequency of each line in the input, 
+    let mut counts = count_frequencies(items)
+        .into_iter()
+        .collect::<Vec<_>>();
+
+    // Sort the counts by frequency in ascending order
+    counts.sort_by(|a, b| a.1.cmp(&b.1));
+    
+
+    // return the top 3 ID's
+    counts
+        .iter()
+        .take(3)
+        .map(|(id, _count)| id.trim().parse::<usize>().expect("id should be a number"))
+        .product()
 }
 
 fn main() {
@@ -62,14 +78,14 @@ mod tests {
     #[test]
     fn part_1() {
         if let Some(input) = aoc2026::try_input(DAY, "part1") {
-            assert_eq!(part1(&input), 57062816); // TODO: expected value from the puzzle
+            assert_eq!(part1(&input), 57062816);
         }
     }
 
     #[test]
     fn part_2() {
         if let Some(input) = aoc2026::try_input(DAY, "part2") {
-            assert_eq!(part2(&input), 0); // TODO: expected value from the puzzle
+            assert_eq!(part2(&input), 163021374);
         }
     }
 
