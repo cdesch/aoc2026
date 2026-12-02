@@ -1,7 +1,36 @@
+use std::collections::HashMap;
+
+/// Count the frequency of each item in the iterator and return a HashMap of item -> count
+fn count_frequencies<T: Eq + std::hash::Hash>(items: impl IntoIterator<Item = T>) -> HashMap<T, usize> {
+    let mut counts = HashMap::new();
+    for item in items {
+        *counts.entry(item).or_insert(0) += 1;
+    }
+    counts
+}
+
+
 const DAY: u8 = 1;
 
 fn part1(input: &str) -> usize {
-    input.lines().count()
+    let items = input.lines();
+
+    // Count the frequency of each line in the input, 
+    let mut counts = count_frequencies(items)
+        .into_iter()
+        .collect::<Vec<_>>();
+
+    // Sort the counts by frequency in descending order
+    counts.sort_by(|a, b| b.1.cmp(&a.1));
+    
+    // println!("{:?}", counts);
+
+    // return the top 3 ID's
+    counts
+        .iter()
+        .take(3)
+        .map(|(id, _count)| id.trim().parse::<usize>().expect("id should be a number"))
+        .product()
 }
 
 fn part2(_input: &str) -> usize {
@@ -23,18 +52,36 @@ fn main() {
 mod tests {
     use super::*;
 
-    // Each test is a no-op until inputs/dayNN/example.txt has content.
     #[test]
-    fn example1() {
+    fn example() {
         if let Some(input) = aoc2026::try_input(DAY, "example") {
-            assert_eq!(part1(&input), 0); // TODO: expected value from the puzzle
+            assert_eq!(part1(&input), 186276); 
         }
     }
 
     #[test]
-    fn example2() {
-        if let Some(input) = aoc2026::try_input(DAY, "example") {
+    fn part_1() {
+        if let Some(input) = aoc2026::try_input(DAY, "part1") {
+            assert_eq!(part1(&input), 57062816); // TODO: expected value from the puzzle
+        }
+    }
+
+    #[test]
+    fn part_2() {
+        if let Some(input) = aoc2026::try_input(DAY, "part2") {
             assert_eq!(part2(&input), 0); // TODO: expected value from the puzzle
         }
     }
+
+
+
+    #[test]
+    fn count_frequencies_counts_repeats() {
+        let counts = count_frequencies(vec![1, 2, 2, 3, 3, 3]);
+        assert_eq!(counts.len(), 3);
+        assert_eq!(counts[&1], 1);
+        assert_eq!(counts[&2], 2);
+        assert_eq!(counts[&3], 3);
+    }
+
 }
