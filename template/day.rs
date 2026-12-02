@@ -23,19 +23,26 @@ fn main() {
 mod tests {
     use super::*;
 
-    // Each test runs on example.txt alone, so you can develop against the sample first.
-    // It is a no-op while example.txt is empty.
+    // Each test is a no-op while its input file is missing or empty.
+    // Develop against `example` first, then fill in the answers for part_1 and part_2.
     #[test]
-    fn example1() {
+    fn example() {
         if let Some(input) = aoc2026::try_input(DAY, "example") {
             assert_eq!(part1(&input), 0); // TODO: expected value from the puzzle
         }
     }
 
     #[test]
-    fn example2() {
-        if let Some(input) = aoc2026::try_input(DAY, "example") {
-            assert_eq!(part2(&input), 0); // TODO: expected value from the puzzle
+    fn part_1() {
+        if let Some(input) = aoc2026::try_input(DAY, "part1") {
+            assert_eq!(part1(&input), 0); // TODO: your accepted answer
+        }
+    }
+
+    #[test]
+    fn part_2() {
+        if let Some(input) = aoc2026::try_input(DAY, "part2") {
+            assert_eq!(part2(&input), 0); // TODO: your accepted answer
         }
     }
 }
