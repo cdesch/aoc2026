@@ -1,0 +1,34 @@
+import day{{DAY2}}
+import input
+
+// Each test is a no-op while its input file is missing or empty.
+// Develop against `example` first, then fill in the answers for part_1 and part_2.
+pub fn example_test() {
+  case input.try_input({{DAY}}, "example") {
+    Ok(contents) -> {
+      // TODO: expected value from the puzzle
+      assert day{{DAY2}}.part1(contents) == 0
+    }
+    Error(Nil) -> Nil
+  }
+}
+
+pub fn part_1_test() {
+  case input.try_input({{DAY}}, "part1") {
+    Ok(contents) -> {
+      // TODO: your accepted answer
+      assert day{{DAY2}}.part1(contents) == 0
+    }
+    Error(Nil) -> Nil
+  }
+}
+
+pub fn part_2_test() {
+  case input.try_input({{DAY}}, "part2") {
+    Ok(contents) -> {
+      // TODO: your accepted answer
+      assert day{{DAY2}}.part2(contents) == 0
+    }
+    Error(Nil) -> Nil
+  }
+}

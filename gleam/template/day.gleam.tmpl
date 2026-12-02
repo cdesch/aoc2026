@@ -1,0 +1,27 @@
+import gleam/int
+import gleam/io
+import gleam/list
+import gleam/string
+import input
+
+const day = {{DAY}}
+
+pub fn part1(input: String) -> Int {
+  input |> string.split("\n") |> list.length
+}
+
+pub fn part2(_input: String) -> Int {
+  0
+}
+
+pub fn main() {
+  run("part1", part1)
+  run("part2", part2)
+}
+
+fn run(name: String, solve: fn(String) -> Int) {
+  case input.try_input(day, name) {
+    Ok(contents) -> io.println(name <> ": " <> int.to_string(solve(contents)))
+    Error(Nil) -> io.println(name <> ": skipped (input file missing or empty)")
+  }
+}
