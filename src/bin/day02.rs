@@ -2,39 +2,6 @@ const DAY: u8 = 2;
 
 /// Day 2 solution for Advent of Code 2026
 
-/// Enum for the encoded colors to names
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[repr(u8)]
-enum Color {
-    Red = b'r',
-    Orange = b'o',
-    Yellow = b'y',
-    Green = b'g',
-    Blue = b'b',
-    Violet = b'v'
-}
-
-impl Color {
-    fn as_char(self) -> char {
-        self as u8 as char
-    }
-}
-
-impl TryFrom<char> for Color {
-    type Error = char;
-    fn try_from(c: char) -> Result<Self, Self::Error> {
-        match c {
-            'r' => Ok(Color::Red),
-            'o' => Ok(Color::Orange),
-            'y' => Ok(Color::Yellow),
-            'g' => Ok(Color::Green),
-            'b' => Ok(Color::Blue),
-            'v' => Ok(Color::Violet),
-            other => Err(other),
-        }
-    }
-}
-
 /// Parse the puzzel input into a vector of characters
 fn parse_input(input: &str) -> Vec<char> {
     input.chars().collect()
@@ -53,7 +20,8 @@ fn part1(input: &str) -> usize {
     // Iterate over the robot program and cumulatively update the distance between each waypoint 
     // and waypoint index accordingly and wrapping around the robot waypoints when reaching the end of the list
     for step in robot_program {
-
+        // Always leave the waypoint we are parked on before looking for a match, so a
+        // step naming our current color costs a full lap rather than zero
         current_waypoint_index = (current_waypoint_index + 1) % robot_waypoints.len();
         current_distance += 1;
         let mut moves = 1;
