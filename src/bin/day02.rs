@@ -9,36 +9,35 @@ fn parse_input(input: &str) -> Vec<char> {
 
 
 fn part1(input: &str) -> usize {
-    let robot_waypoints_str  = String::from("roygbv");
-    let robot_waypoints = robot_waypoints_str.chars().collect::<Vec<char>>();
+    let robot_waypoints = "roygbv".chars().collect::<Vec<char>>();
+    let waypoint_count = robot_waypoints.len();
 
     let robot_program = parse_input(input);
 
     let mut current_distance = 0;
     let mut current_waypoint_index = 0;
 
-    // Iterate over the robot program and cumulatively update the distance between each waypoint 
-    // and waypoint index accordingly and wrapping around the robot waypoints when reaching the end of the list
+    // Walk the track once per step of the robot program, accumulating the distance
+    // traveled and wrapping around the waypoints at the end of the track.
     for step in robot_program {
-        // Always leave the waypoint we are parked on before looking for a match, so a
-        // step naming our current color costs a full lap rather than zero
-        current_waypoint_index = (current_waypoint_index + 1) % robot_waypoints.len();
-        current_distance += 1;
-        let mut moves = 1;
+        let mut moves = 0;
 
-        //  keep walking while the current waypoint still isn't the one we want
-        while robot_waypoints[current_waypoint_index] != step {
-            // A full lap without a match means this color is not on the track at all
-            assert!(moves < robot_waypoints.len(), "color {step:?} is not on the track");
-            current_waypoint_index = (current_waypoint_index + 1) % robot_waypoints.len();
+        // Advance before testing, so a step naming the color we are parked on costs a
+        // full lap rather than zero.
+        loop {
+            current_waypoint_index = (current_waypoint_index + 1) % waypoint_count;
             current_distance += 1;
             moves += 1;
+
+            if robot_waypoints[current_waypoint_index] == step {
+                break;
+            }
+            // A full lap without a match means this color is not on the track at all.
+            assert!(moves < waypoint_count, "color {step:?} is not on the track");
         }
     }
-    
-    
-    current_distance
 
+    current_distance
 }
 
 fn part2(_input: &str) -> usize {
@@ -64,13 +63,9 @@ mod tests {
     // Develop against `example` first, then fill in the answers for part_1 and part_2.
     #[test]
     fn example() {
-        if let Some(input) = aoc2026::try_input(DAY, "example") {
-
-            assert_eq!(part1(&input), 11); // TODO: expected value from the puzzle
-            assert_eq!(part1("roygbv"), 11); // TODO: expected value from the puzzle
-            assert_eq!(part1("vbgyor"), 30); // TODO: expected value from the puzzle
-            assert_eq!(part1("vvvvvv"), 35); // TODO: expected value from the puzzle
-        }
+        assert_eq!(part1("roygbv"), 11); 
+        assert_eq!(part1("vbgyor"), 30); 
+        assert_eq!(part1("vvvvvv"), 35); 
     }
 
     #[test]
