@@ -23,7 +23,8 @@ fn main() {
 mod tests {
     use super::*;
 
-    // Each test is a no-op until inputs/dayNN/example.txt has content.
+    // Each test runs on example.txt alone, so you can develop against the sample first.
+    // It is a no-op while example.txt is empty.
     #[test]
     fn example1() {
         if let Some(input) = aoc2026::try_input(DAY, "example") {
