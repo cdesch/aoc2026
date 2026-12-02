@@ -21,7 +21,7 @@ fn part1(input: &str) -> usize {
         .collect::<Vec<_>>();
 
     // Sort the counts by frequency in descending order
-    counts.sort_by(|a, b| b.1.cmp(&a.1));
+    counts.sort_by_key(|b| std::cmp::Reverse(b.1));
     
     // println!("{:?}", counts);
 
@@ -42,7 +42,7 @@ fn part2(input: &str) -> usize {
         .collect::<Vec<_>>();
 
     // Sort the counts by frequency in ascending order
-    counts.sort_by(|a, b| a.1.cmp(&b.1));
+    counts.sort_by_key(|a| a.1);
     
 
     // return the top 3 ID's
